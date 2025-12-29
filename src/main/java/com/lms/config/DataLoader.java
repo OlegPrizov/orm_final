@@ -11,7 +11,7 @@ import java.time.LocalDate;
 
 @Configuration
 @Profile("dev")
-public class DevDataLoader {
+public class DataLoader {
 
     @Bean
     CommandLineRunner loadDemoData(UserRepository users, CategoryRepository categories, CourseRepository courses,
@@ -44,7 +44,7 @@ public class DevDataLoader {
             springCourse = courses.save(springCourse);
 
             // Модуль 1: Введение в Spring Framework
-            com.example.lms.model.Module introModule = new com.example.lms.model.Module();
+            com.lms.model.Module introModule = new com.lms.model.Module();
             introModule.setCourse(springCourse);
             introModule.setTitle("Введение в Spring Framework");
             introModule.setOrderIndex(1);
@@ -71,7 +71,7 @@ public class DevDataLoader {
             diPracticeAssignment = assignments.save(diPracticeAssignment);
 
             // Модуль 2: Spring Boot
-            com.example.lms.model.Module bootModule = new com.example.lms.model.Module();
+            com.lms.model.Module bootModule = new com.lms.model.Module();
             bootModule.setCourse(springCourse);
             bootModule.setTitle("Spring Boot");
             bootModule.setOrderIndex(2);
@@ -93,7 +93,7 @@ public class DevDataLoader {
             restApiAssignment = assignments.save(restApiAssignment);
 
             // Модуль 3: Spring Data и JPA
-            com.example.lms.model.Module dataModule = new com.example.lms.model.Module();
+            com.lms.model.Module dataModule = new com.lms.model.Module();
             dataModule.setCourse(springCourse);
             dataModule.setTitle("Spring Data JPA");
             dataModule.setOrderIndex(3);

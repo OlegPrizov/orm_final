@@ -1,0 +1,31 @@
+package com.lms.mapper;
+
+import com.lms.dto.SubmissionDto;
+import com.lms.dto.SubmissionRequest;
+import com.lms.model.Assignment;
+import com.lms.model.Submission;
+import com.lms.model.User;
+
+public class SubmissionMapper {
+    public static SubmissionDto toDto(Submission s) {
+        SubmissionDto dto = new SubmissionDto();
+        dto.setId(s.getId());
+        dto.setAssignmentId(s.getAssignment() != null ? s.getAssignment().getId() : null);
+        dto.setStudentId(s.getStudent() != null ? s.getStudent().getId() : null);
+        dto.setSubmittedAt(s.getSubmittedAt());
+        dto.setContent(s.getContent());
+        dto.setScore(s.getScore());
+        dto.setFeedback(s.getFeedback());
+        return dto;
+    }
+
+    public static Submission fromRequest(SubmissionRequest request, Assignment assignment, User student) {
+        Submission s = new Submission();
+        s.setAssignment(assignment);
+        s.setStudent(student);
+        s.setContent(request.getContent());
+        return s;
+    }
+}
+
+
